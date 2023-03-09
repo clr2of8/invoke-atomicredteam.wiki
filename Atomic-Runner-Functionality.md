@@ -13,14 +13,19 @@ Install-AtomicRedTeam -getAtomics -Force -noPayloads
 
 There is a config file called config.ps1 in the <installFolder>/Invoke-AtomicRedTeam/Public folder. You can optionally modify any the default values in this config file by creating a file called privateConfig.ps1 in the <installFolder>.
 
-| config variable | default (Windows) | default (Linux/macOS |
+| config variable | default (Windows) | default (Linux/macOS) |
 |:---:|:---:|:---:|
 | PathToInvokeFolder | C:\AtomicRedTeam\Invoke-AtomicRedTeam | ~/AtomicRedTeam/Invoke-AtomicRedTeam | 
 | PathToPublicAtomicsFolder | C:\AtomicRedTeam\atomics | ~/AtomicRedTeam/atomics |
 | PathToPrivateAtomics | C:\PrivateAtomics\atomics | ~/PrivateAtomics/atomics |
 | user | $env:USERDOMAIN\\$env:USERNAME | $env:USER |
 | basePath | $env:HOME | $env:USERPROFILE |
-
+| scheduleTimeSpan | 7 days | 7 days |
+| syslogServer | '' | '' |
+| syslogPort | 514 | 514 |
+| verbose | $false | $false |
+| logFolder | AtomicRunner-Logs | AtomicRunner-Logs |
+| absb | $null | $null |
 
 ## Run Invoke-SetupAtomicRunner as the runner user (from admin prompt)
 ## Edit the schedule file to enable some atomics to run (these will all run every X minutes as defined in your config file)
