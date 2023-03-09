@@ -11,7 +11,7 @@ Install-AtomicRedTeam -getAtomics -Force -noPayloads
 ```
 ## Set Custom Config using privateConfig.ps1
 
-There is a config file called config.ps1 in the <installFolder>/Invoke-AtomicRedTeam/Public folder. You can optionally modify any the default values in this config file by creating a file called privateConfig.ps1 in the <installFolder>.
+There is a config file called config.ps1 in the \<installFolder\>/Invoke-AtomicRedTeam/Public folder. You can optionally modify any of the default values in this config file by creating a file called privateConfig.ps1 in the \<installFolder\>.
 
 | config variable | default (Windows) | default (Linux/macOS) |
 |:---:|:---:|:---:|
