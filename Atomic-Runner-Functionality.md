@@ -37,7 +37,7 @@ Table of default values:
 | user | $env:USERDOMAIN\\$env:USERNAME | $env:USER |
 | basePath | $env:HOME | $env:USERPROFILE |
 | scheduleTimeSpan | 7 days | 7 days |
-| syslogServer | '' | '' |
+| syslogServer |  |  |
 | syslogPort | 514 | 514 |
 | verbose | $false | $false |
 | logFolder | AtomicRunner-Logs | AtomicRunner-Logs |
