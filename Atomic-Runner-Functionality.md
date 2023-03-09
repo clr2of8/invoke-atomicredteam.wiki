@@ -25,6 +25,7 @@ There is a config file called **config.ps1** in the **\<installFolder\>\\Invoke-
 | syslogPort | The port for the syslog server (ignored if syslogServer not set) |
 | verbose | Set to $true for more output in the runner logs |
 | logFolder | Name of the folder that will be found in the basePath and contains the Runner logs |
+| CustomTag | A string that you want sent with each execution log sent to the SysLog logger  |
 | absb | An optional AMSI bypass script block that will be run before each atomic (Windows Only) |
 
 Table of default values:
@@ -41,6 +42,7 @@ Table of default values:
 | syslogPort | 514 | 514 |
 | verbose | $false | $false |
 | logFolder | AtomicRunner-Logs | AtomicRunner-Logs |
+| CustomTag |  |  |
 | absb | $null | $null |
 
 Example **privateConfig.ps1**
