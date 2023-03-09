@@ -13,6 +13,20 @@ Install-AtomicRedTeam -getAtomics -Force -noPayloads
 
 There is a config file called config.ps1 in the \<installFolder\>/Invoke-AtomicRedTeam/Public folder. You can optionally modify any of the default values in this config file by creating a file called privateConfig.ps1 in the \<installFolder\>.
 
+| config variable | description |
+|:---:|:---:|
+| PathToInvokeFolder | The folder containing the installed Invoke-AtomicRedTeam folder | 
+| PathToPublicAtomicsFolder | The folder containing the installed atomics folder |
+| PathToPrivateAtomics | The folder containing your own private atomics (if any) |
+| user | The user/account that will be used to execute atomics |
+| basePath | The path where you want the folder created that houses the logs and the runner schedule. |
+| scheduleTimeSpan | The time span in which you want all of the atomics on your schedule to complete. |
+| syslogServer | Set this to the name of your syslog server if you want to use the SysLog execution logger |
+| syslogPort | The port for the syslog server (ignored if syslogServer not set) |
+| verbose | Set to $true for more output in the runner logs |
+| logFolder | Name of the folder that will be found in the basePath and contain the Runner logs |
+| absb | An optional AMSI bypass script block that will be run before each atomic (Windows Only) |
+
 | config variable | default (Windows) | default (Linux/macOS) |
 |:---:|:---:|:---:|
 | PathToInvokeFolder | C:\AtomicRedTeam\Invoke-AtomicRedTeam | ~/AtomicRedTeam/Invoke-AtomicRedTeam | 
@@ -27,20 +41,14 @@ There is a config file called config.ps1 in the \<installFolder\>/Invoke-AtomicR
 | logFolder | AtomicRunner-Logs | AtomicRunner-Logs |
 | absb | $null | $null |
 
+Example privateConfig.ps1
 
-| config variable | description |
-|:---:|:---:|
-| PathToInvokeFolder | The folder containing the installed Invoke-AtomicRedTeam folder | 
-| PathToPublicAtomicsFolder | The folder containing the installed atomics folder |
-| PathToPrivateAtomics | The folder containing your own private atomics (if any) |
-| user | The user/account that will be used to execute atomics |
-| basePath | The path where you want the folder created that houses the logs and the runner schedule. |
-| scheduleTimeSpan | The time span in which you want all of the atomics on your schedule to complete. |
-| syslogServer | Set this to the name of your syslog server if you want to use the SysLog execution logger |
-| syslogPort | The port for the syslog server (ignored if syslogServer not set) |
-| verbose | Set to $true for more output in the runner logs |
-| logFolder | Name of the folder that will be found in the basePath and contain the Runner logs |
-| absb | An optional AMSI bypass script block that will be run before each atomic (Windows Only) |
+```powershell
+$artConfig | Add-Member -Force -NotePropertyMembers @{
+  basePath = "C:\Users\Public"
+  PathToPrivateAtomics = "C:\MyPrivateAtomics\atomics" 
+}
+```
 
 ## Run Invoke-SetupAtomicRunner as the runner user (from admin prompt)
 ## Edit the schedule file to enable some atomics to run (these will all run every X minutes as defined in your config file)
