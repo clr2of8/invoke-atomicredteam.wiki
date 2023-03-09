@@ -52,7 +52,23 @@ $artConfig | Add-Member -Force -NotePropertyMembers @{
 }
 ```
 
-## Run Invoke-SetupAtomicRunner as the runner user (from admin prompt)
+## Run Invoke-SetupAtomicRunner
+
+```powershell
+# Run Invoke-SetupAtomicRunner as the runner user (from admin prompt)
+Invoke-SetupAtomicRunner
+```
+Note: On Windows, you will be prompted to enter the credentials of the user that will be running the atomics.
+
+The setup script does the following:
+
+1. If configured a group manages service account (gMSA) for renaming the computer, a JEA endpoint will be created for renaming the computer using the gMSA account.
+2. Creates a schedule task to keep the Runner running after a restart (or a cron job on Linux/macOS)
+3. Adds an Import-Module statement to your PowerShell profile to load Invoke-AtomicRedTeam.psd1 automatically
+4. Installs the Posh-SYSLOG module it is missing and you are configured to use it.
+5. Creates a CSV schedule file listing all of the atomics in your atomics folders (public and private). All atomics will be **disabled **by default.
+6. Runs the **get_prereqs** commands for all atomic tests that are **enabled **on the schedule.
+
 ## Edit the schedule file to enable some atomics to run (these will all run every X minutes as defined in your config file)
 ## Run Invoke-SetupAtomicRunner again to get any prereqs for tests that you enabled on the schedule
 ## Restart the computer to kickoff the process
