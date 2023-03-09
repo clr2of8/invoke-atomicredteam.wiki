@@ -8,10 +8,20 @@ This script works for Windows, Linux and MacOS. You need to have PowerShell Core
 ```powershell
 IEX (IWR 'https://raw.githubusercontent.com/redcanaryco/invoke-atomicredteam/master/install-atomicredteam.ps1' -UseBasicParsing);
 Install-AtomicRedTeam -getAtomics -Force -noPayloads
-
 ```
-2. Set custom config using privateConfig.ps1
-Run Invoke-SetupAtomicRunner as the runner user (from admin prompt)
-Edit the schedule file to enable some atomics to run (these will all run every X minutes as defined in your config file)
-Run Invoke-SetupAtomicRunner again to get any prereqs for tests that you enabled on the schedule
-Restart the computer to kickoff the process
+## Set Custom Config using privateConfig.ps1
+
+There is a config file called config.ps1 in the <installFolder>/Invoke-AtomicRedTeam/Public folder. You can optionally modify any the default values in this config file by creating a file called privateConfig.ps1 in the <installFolder>.
+
+| config variable | default (Windows) | default (Linux/macOS |
+| PathToInvokeFolder | C:\AtomicRedTeam\Invoke-AtomicRedTeam | ~/AtomicRedTeam/Invoke-AtomicRedTeam | 
+| PathToPublicAtomicsFolder | C:\AtomicRedTeam\atomics | ~/AtomicRedTeam/atomics |
+| PathToPrivateAtomics | C:\PrivateAtomics\atomics | ~/PrivateAtomics/atomics |
+| user | $env:USERDOMAIN\$env:USERNAME | $env:USER |
+| basePath | $env:HOME | $env:USERPROFILE |
+
+
+## Run Invoke-SetupAtomicRunner as the runner user (from admin prompt)
+## Edit the schedule file to enable some atomics to run (these will all run every X minutes as defined in your config file)
+## Run Invoke-SetupAtomicRunner again to get any prereqs for tests that you enabled on the schedule
+## Restart the computer to kickoff the process
