@@ -84,3 +84,16 @@ Example **AtomicRunnerSchedule.csv**:
 Run Invoke-SetupAtomicRunner (again) to get any prereqs for tests that you enabled on the schedule.
 
 ## Restart the computer to kickoff the Atomic Runner process
+
+# The KickOff-AtomicRunner Scheduled Task
+
+The KickOff-AtomicRunner calls the Invoke-AtomicRunner function after the computer restarts. It runs 1 minutes after reboot (with retries at 2,4,8,16,32 and 64 minutes if needed). The KickOff-AtomicRunner also handles log rotation for the Runner scripts.
+
+# The Invoke-AtomicRunner Function
+
+The Invoke-AtomicRunner function does the following:
+1. Parses the Atomic GUID from the end of the computer hostname to know which atomic test it should run. If no GUID is found, it assumes it should run first atomic test enabled/active on the schedule.
+2. Executes the atomic test specified by the GUID
+3. Sleeps for an amount of time calculated by the **scheduleTimeSpan** and the number of atomic tests enabled on the schedule
+4. Runs the cleanup commands for the atomic
+5. Renames the computer to include the GUID of the next enabled/active test on the schedule
