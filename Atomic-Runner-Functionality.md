@@ -71,7 +71,7 @@ The setup script does the following:
 
 ## Enable Atomic Tests on the Schedule File
 
-Edit the schedule file to enable some atomics to run (these will all run every X minutes as calculated using the **scheduleTimeSpan** and the number of atomic tests enabledon your schedule). By default, the schedule will be located at **<basePath>\\AtomicRunner\\AtomcRunnerSchedule.csv**
+Edit the schedule file to enable some atomics to run (these will all run every X minutes as calculated using the **scheduleTimeSpan** and the number of atomic tests enabled on your schedule). By default, the schedule will be located at **<basePath>\\AtomicRunner\\AtomcRunnerSchedule.csv**
 
 Example **AtomicRunnerSchedule.csv**:
 |Order|Technique|TestName|auto_generated_guid|supported_platforms|TimeoutSeconds|InputArgs|enabled|notes|
