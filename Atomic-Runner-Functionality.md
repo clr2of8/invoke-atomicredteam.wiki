@@ -75,7 +75,7 @@ Edit the schedule file to enable some atomics to run (these will all run every X
 
 Example **AtomicRunnerSchedule.csv**:
 |Order|Technique|TestName|auto_generated_guid|supported_platforms|TimeoutSeconds|InputArgs|enabled|notes|
-|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|
 ||T1003.001|Dump LSASS.exe Memory using ProcDump|0be2230c-9ab3-4ac2-8826-3199b9a0ebf8|windows|120|"@{""output_file""=""C:\Users\art\lsassd.dmp""}"|TRUE||
 ||T1007|System Service Discovery|89676ba1-b1f8-47ee-b940-2e1a113ebc71|windows|12||TRUE||
 
@@ -97,10 +97,10 @@ The KickOff-AtomicRunner calls the Invoke-AtomicRunner function after the comput
 # The Invoke-AtomicRunner Function
 
 The Invoke-AtomicRunner function does the following:
-1. Parses the Atomic GUID from the end of the computer hostname to know which atomic test it should run. If no GUID is found, it assumes it should run first atomic test enabled/active on the schedule.
+1. Parses the Atomic GUID from the end of the computer hostname to know which atomic test it should run. If no GUID is found, it assumes it should run first atomic test enabled on the schedule.
 2. Executes the atomic test specified by the GUID
 3. Sleeps for an amount of time calculated by the **scheduleTimeSpan** and the number of atomic tests enabled on the schedule
 4. Runs the cleanup commands for the atomic
-5. Renames the computer to include the GUID of the next enabled/active test on the schedule
+5. Renames the computer to include the GUID of the next enabled test on the schedule
 
 To do: add notes about the stop file and updating the schedule to add new atomic tests. And add a wiki page on the new syslog logger
