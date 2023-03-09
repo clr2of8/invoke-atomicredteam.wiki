@@ -67,7 +67,7 @@ The setup script does the following:
 3. Adds an Import-Module statement to your PowerShell profile to load Invoke-AtomicRedTeam.psd1 automatically
 4. Installs the Posh-SYSLOG module it is missing and you are configured to use it.
 5. Creates a CSV schedule file listing all of the atomics in your atomics folders (public and private). All atomics will be **disabled** by default.
-6. Runs the **get_prereqs** commands for all atomic tests that are **enabled** on the schedule.
+6. Runs the **get_prereqs** commands for all atomic tests that are **enabled** (active) on the schedule.
 
 ## Enable Atomic Tests on the Schedule File
 
@@ -79,5 +79,8 @@ Example **AtomicRunnerSchedule.csv**:
 ||T1003.001|Dump LSASS.exe Memory using ProcDump|0be2230c-9ab3-4ac2-8826-3199b9a0ebf8|windows|120|"@{""output_file""=""C:\Users\art\lsassd.dmp""}"||TRUE||
 ||T1007|System Service Discovery|89676ba1-b1f8-47ee-b940-2e1a113ebc71|windows|12|||TRUE||
 
-## Run Invoke-SetupAtomicRunner again to get any prereqs for tests that you enabled on the schedule
-## Restart the computer to kickoff the process
+## Run Invoke-SetupAtomicRunner (again) 
+
+Run Invoke-SetupAtomicRunner (again) to get any prereqs for tests that you enabled on the schedule.
+
+## Restart the computer to kickoff the Atomic Runner process
