@@ -103,4 +103,4 @@ The Invoke-AtomicRunner function does the following:
 4. Runs the cleanup commands for the atomic
 5. Renames the computer to include the GUID of the next enabled/active test on the schedule
 
-To do: add notes about the stop file and updating the schedule to add new atomic tests.
+To do: add notes about the stop file and updating the schedule to add new atomic tests. And add a wiki page on the new syslog logger
