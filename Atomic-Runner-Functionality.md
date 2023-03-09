@@ -1,0 +1,17 @@
+The Atomic Runner functionality allow you to  run a configurable list of atomic tests unattended in a way that aids prevention and detection reporting. The scripts are designed to run all the tests you have listed in the CSV schedule once per week by default. Before it runs each atomic test it appends the atomic test GUID to the end of the computer hostname. This makes it easier to determine which detections fired from which atomics because the hostname in the detection will include the GUID of the atomic test that was running at the time. The cleanup commands are run after atomic test execution as well.
+
+This script works for Windows, Linux and MacOS. You need to have PowerShell Core installed on Linux/MacOS to use these scripts
+
+# Setup and Configuration
+## Install `Atomic Red Team` and `Invoke-AtomicRedTeam`
+
+```powershell
+IEX (IWR 'https://raw.githubusercontent.com/redcanaryco/invoke-atomicredteam/master/install-atomicredteam.ps1' -UseBasicParsing);
+Install-AtomicRedTeam -getAtomics -Force -noPayloads
+
+```
+2. Set custom config using privateConfig.ps1
+Run Invoke-SetupAtomicRunner as the runner user (from admin prompt)
+Edit the schedule file to enable some atomics to run (these will all run every X minutes as defined in your config file)
+Run Invoke-SetupAtomicRunner again to get any prereqs for tests that you enabled on the schedule
+Restart the computer to kickoff the process
