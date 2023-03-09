@@ -18,7 +18,7 @@ There is a config file called config.ps1 in the <installFolder>/Invoke-AtomicRed
 | PathToInvokeFolder | C:\AtomicRedTeam\Invoke-AtomicRedTeam | ~/AtomicRedTeam/Invoke-AtomicRedTeam | 
 | PathToPublicAtomicsFolder | C:\AtomicRedTeam\atomics | ~/AtomicRedTeam/atomics |
 | PathToPrivateAtomics | C:\PrivateAtomics\atomics | ~/PrivateAtomics/atomics |
-| user | $env:USERDOMAIN\$env:USERNAME | $env:USER |
+| user | $env:USERDOMAIN\\$env:USERNAME | $env:USER |
 | basePath | $env:HOME | $env:USERPROFILE |
 
 
