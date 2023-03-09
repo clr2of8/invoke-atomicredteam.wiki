@@ -79,6 +79,11 @@ Example **AtomicRunnerSchedule.csv**:
 ||T1003.001|Dump LSASS.exe Memory using ProcDump|0be2230c-9ab3-4ac2-8826-3199b9a0ebf8|windows|120|"@{""output_file""=""C:\Users\art\lsassd.dmp""}"||TRUE||
 ||T1007|System Service Discovery|89676ba1-b1f8-47ee-b940-2e1a113ebc71|windows|12|||TRUE||
 
+* The Order column is only used for your convenience if you want to sort the schedule in Excel.
+* You can set a custom timout value with the TimeoutSeconds column.
+* The example shows how to pass custom InputArgs to the atomic.
+* Notes is only for your reference and not used programmatically.
+
 ## Run Invoke-SetupAtomicRunner (again) 
 
 Run Invoke-SetupAtomicRunner (again) to get any prereqs for tests that you enabled on the schedule.
@@ -97,3 +102,5 @@ The Invoke-AtomicRunner function does the following:
 3. Sleeps for an amount of time calculated by the **scheduleTimeSpan** and the number of atomic tests enabled on the schedule
 4. Runs the cleanup commands for the atomic
 5. Renames the computer to include the GUID of the next enabled/active test on the schedule
+
+To do: add notes about the stop file and updating the schedule to add new atomic tests.
