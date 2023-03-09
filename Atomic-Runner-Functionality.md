@@ -27,6 +27,8 @@ There is a config file called **config.ps1** in the **\<installFolder\>\\Invoke-
 | logFolder | Name of the folder that will be found in the basePath and contain the Runner logs |
 | absb | An optional AMSI bypass script block that will be run before each atomic (Windows Only) |
 
+Table of default values:
+
 | config variable | default (Windows) | default (Linux/macOS) |
 |:---:|:---:|:---:|
 | PathToInvokeFolder | C:\AtomicRedTeam\Invoke-AtomicRedTeam | ~/AtomicRedTeam/Invoke-AtomicRedTeam | 
@@ -41,7 +43,7 @@ There is a config file called **config.ps1** in the **\<installFolder\>\\Invoke-
 | logFolder | AtomicRunner-Logs | AtomicRunner-Logs |
 | absb | $null | $null |
 
-Example privateConfig.ps1
+Example **privateConfig.ps1**
 
 ```powershell
 $artConfig | Add-Member -Force -NotePropertyMembers @{
