@@ -73,10 +73,11 @@ The setup script does the following:
 
 Edit the schedule file to enable some atomics to run (these will all run every X minutes as defined in your config file). By default, the schedule will be located at **<basePath>\\AtomicRunner\\AtomcRunnerSchedule.csv**
 
+Example **AtomicRunnerSchedule.csv**:
 |Order|Technique|TestName|auto_generated_guid|supported_platforms|TimeoutSeconds|InputArgs|hostname|active|notes|
 |---|---|---|---|---|---|---|---|---|---|
-|T1003.001|Dump LSASS.exe Memory using ProcDump|0be2230c-9ab3-4ac2-8826-3199b9a0ebf8|windows|120|"@{""output_file""=""C:\Users\art\lsassd.dmp""}"||TRUE||
-|T1007|System Service Discovery|89676ba1-b1f8-47ee-b940-2e1a113ebc71|windows|12|||TRUE||
+||T1003.001|Dump LSASS.exe Memory using ProcDump|0be2230c-9ab3-4ac2-8826-3199b9a0ebf8|windows|120|"@{""output_file""=""C:\Users\art\lsassd.dmp""}"||TRUE||
+||T1007|System Service Discovery|89676ba1-b1f8-47ee-b940-2e1a113ebc71|windows|12|||TRUE||
 
 ## Run Invoke-SetupAtomicRunner again to get any prereqs for tests that you enabled on the schedule
 ## Restart the computer to kickoff the process
