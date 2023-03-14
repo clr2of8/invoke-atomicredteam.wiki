@@ -13,5 +13,6 @@ The SysLog messages will contain a JSON formatted string with the following info
 * Username
 * GUID
 * Tag
+* CustomTag
 
-Where the **Tag** is set to **atomicrunner**.
+Where the **Tag** is set to **atomicrunner** and **CustomTag** is configurable via **privateConfig**.
