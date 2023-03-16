@@ -35,7 +35,7 @@ Install-AtomicRedTeam -getAtomics -Force -noPayloads
 ```
 ## Create the CSV Schedule
 
-To automatically create a CSV file of the right format, containing all the atomic tests in your atomics folder use the **Invoke-GenerateNewSchedule** command.
+To automatically create a CSV file of the right format, containing all the atomic tests in your atomics folder, use the **Invoke-GenerateNewSchedule** command.
 
 ```powershell
 Invoke-GenerateNewSchedule
