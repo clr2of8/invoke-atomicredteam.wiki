@@ -48,6 +48,10 @@ Example **AtomicRunnerSchedule.csv**:
 * The example shows how to pass custom InputArgs to the atomic.
 * Notes is only for your reference and not used programmatically.
 
+## Refresh the Schedule
+
+....
+
 # Runner Logs
 
 Additional logs are added to the **AtomicRunner** folder in the home directory of the current user.
