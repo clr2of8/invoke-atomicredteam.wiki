@@ -1,6 +1,6 @@
 The Atomic Runner functionality allows you to run a configurable list of atomic tests base on a CSV list of atomic tests. The CSV file specifies each atomic test to be run and can optionally specify custom input arguments and execution timeout values.
 
-This script works for Windows, Linux and MacOS. You need to have PowerShell Core installed on Linux/MacOS to use these scripts
+This script works for Windows, Linux and MacOS. You will need to have PowerShell Core installed on Linux/MacOS to use these scripts.
 
 # Execute Atomics Tests from the CSV Schedule
 
