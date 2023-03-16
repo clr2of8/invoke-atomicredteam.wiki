@@ -40,7 +40,7 @@ To automatically create a CSV file of the right format, containing all the atomi
 ```powershell
 Invoke-GenerateNewSchedule
 ```
-Edit the schedule file to enable some atomics to run. By default, the schedule will be located at **\<user home dir\>\\AtomicRunner\\AtomcRunnerSchedule.csv**
+Edit the schedule file to enable some atomics to run. By default, the schedule will be located at `**\<user home dir\>\\AtomicRunner\\AtomcRunnerSchedule.csv**`
 
 Example **AtomicRunnerSchedule.csv**:
 |Order|Technique|TestName|auto_generated_guid|supported_platforms|TimeoutSeconds|InputArgs|AtomicsFolder|enabled|notes|
