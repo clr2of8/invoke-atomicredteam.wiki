@@ -9,7 +9,7 @@ This script works for Windows, Linux and MacOS. You need to have PowerShell Core
 IEX (IWR 'https://raw.githubusercontent.com/redcanaryco/invoke-atomicredteam/master/install-atomicredteam.ps1' -UseBasicParsing);
 Install-AtomicRedTeam -getAtomics -Force -noPayloads
 ```
-## Create the CSV Schedule and Enable Atomics
+## Create the CSV Schedule
 
 To automatically create a CSV file of the right format, containing all the atomic tests in your atomics folder use the **Invoke-GenerateNewSchedule** command.
 
