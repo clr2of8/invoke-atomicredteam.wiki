@@ -4,7 +4,7 @@ This script works for Windows, Linux and MacOS. You need to have PowerShell Core
 
 # Execute Atomics Tests from the CSV Schedule
 
-Pass the Schedule to Invoke-AtomicRunner, optionally getting prereqs for each atomic test first and then cleanup up after.
+Pass a CSV schedule to **Invoke-AtomicRunner**, optionally getting prereqs for each atomic test first and then cleanup up after.
 
 ```powershell
 # This will run the get-prereq commands for each enabled test on the schedule (IcedID.csv in the current directory)
