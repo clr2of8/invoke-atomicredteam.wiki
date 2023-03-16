@@ -1,4 +1,4 @@
-The Atomic Runner functionality allows you to run a configurable list of atomic tests unattended in a way that aids prevention and detection reporting. The scripts are designed to run all the tests you have listed in the CSV. The CSV file can specify custom input arguments and execution timeout values as well.
+The Atomic Runner functionality allows you to run a configurable list of atomic tests unattended in a way that aids prevention and detection development and reporting. The scripts are designed to run all the tests you have listed in the CSV. The CSV file can specify custom input arguments and execution timeout values as well.
 
 This script works for Windows, Linux and MacOS. You need to have PowerShell Core installed on Linux/MacOS to use these scripts
 
