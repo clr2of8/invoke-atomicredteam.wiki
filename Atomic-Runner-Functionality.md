@@ -55,7 +55,12 @@ Example **AtomicRunnerSchedule.csv**:
 
 ## Refresh the Schedule
 
-....
+As new atomics are added, removed, or edited in the Atomic Red team library, you will want to refresh your schedule. Refreshing the schedule will update the Atomic test name, technique and supported platforms for each test on the schedule, remove entries for atomic tests that have been removed, and add any new tests that aren't already on your schedule. Any new tests added to the schedule will be disabled by default, change the **enabled** value to True if you want it to be active.
+
+```powershell
+# This will refresh the CSV schedule found in the user's home directory at AtomicRunner\AtomicRunnerSchedule.csv
+Invoke-RefreshSchedule
+```
 
 # Runner Logs
 
