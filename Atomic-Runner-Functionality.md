@@ -12,7 +12,7 @@ Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -ShowDetailsBrief
 ```
 
 ```powershell
-# This will run the get-prereq commands for each enabled test on the schedule (IcedID.csv in the current directory)
+# This will run the get-prereq commands for each enabled test on the schedule
 Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -GetPrereqs
 ```
 
