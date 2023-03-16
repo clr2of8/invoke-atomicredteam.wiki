@@ -2,6 +2,25 @@ The Atomic Runner functionality allows you to run a configurable list of atomic 
 
 This script works for Windows, Linux and MacOS. You need to have PowerShell Core installed on Linux/MacOS to use these scripts
 
+# Execute Atomics Tests from the CSV Schedule
+
+Pass the Schedule to Invoke-AtomicRunner, optionally getting prereqs for each atomic test first and then cleanup up after.
+
+```powershell
+# This will run the get-prereq commands for each enabled test on the schedule (IcedID.csv in the current directory)
+Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -GetPrereqs
+```
+
+```powershell
+# This will run each of the atomic tests on the schedule
+Invoke-AtomicRunner -scheduleCSV .\IcedID.csv
+```
+
+```powershell
+# This will run each the cleanup commands for each of the atomic tests on the schedule
+Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -Cleanup
+```
+
 # Setup and Configuration
 ## Install Atomic Red Team and Invoke-AtomicRedTeam
 
@@ -28,24 +47,5 @@ Example **AtomicRunnerSchedule.csv**:
 * You can set a custom timout value with the TimeoutSeconds column.
 * The example shows how to pass custom InputArgs to the atomic.
 * Notes is only for your reference and not used programmatically.
-
-# Execute Atomics Tests from the CSV Schedule
-
-Pass the Schedule to Invoke-AtomicRunner, optionally getting prereqs for each atomic test first and then cleanup up after
-
-```powershell
-# This will run the get-prereq commands for each enabled test on the schedule (IcedID.csv in the current directory)
-Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -GetPrereqs
-```
-
-```powershell
-# This will run each of the atomic tests on the schedule
-Invoke-AtomicRunner -scheduleCSV .\IcedID.csv
-```
-
-```powershell
-# This will run each the cleanup commands for each of the atomic tests on the schedule
-Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -Cleanup
-```
 
 
