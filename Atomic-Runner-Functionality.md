@@ -8,22 +8,22 @@ Pass a CSV schedule to **Invoke-AtomicRunner**, optionally getting prereqs for e
 
 ```powershell
 # This will list the name of each enabled test on the schedule (IcedID.csv in the current directory)
-Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -ShowDetailsBrief
+Invoke-AtomicRunner -listOfAtomics .\IcedID.csv -ShowDetailsBrief
 ```
 
 ```powershell
 # This will run the get-prereq commands for each enabled test on the schedule
-Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -GetPrereqs
+Invoke-AtomicRunner -listOfAtomics .\IcedID.csv -GetPrereqs
 ```
 
 ```powershell
 # This will run each of the atomic tests on the schedule
-Invoke-AtomicRunner -scheduleCSV .\IcedID.csv
+Invoke-AtomicRunner -listOfAtomics .\IcedID.csv
 ```
 
 ```powershell
 # This will run each the cleanup commands for each of the atomic tests on the schedule
-Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -Cleanup
+Invoke-AtomicRunner -listOfAtomics .\IcedID.csv -Cleanup
 ```
 
 # Setup and Configuration
