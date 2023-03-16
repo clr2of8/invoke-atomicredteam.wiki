@@ -3,7 +3,7 @@ The Atomic Runner functionality allows you to run a configurable list of atomic 
 This script works for Windows, Linux and MacOS. You need to have PowerShell Core installed on Linux/MacOS to use these scripts
 
 # Setup and Configuration
-## Install `Atomic Red Team` and `Invoke-AtomicRedTeam`
+## Install Atomic Red Team and Invoke-AtomicRedTeam
 
 ```powershell
 IEX (IWR 'https://raw.githubusercontent.com/redcanaryco/invoke-atomicredteam/master/install-atomicredteam.ps1' -UseBasicParsing);
@@ -31,7 +31,7 @@ Example **AtomicRunnerSchedule.csv**:
 
 # Execute Atomics Tests from the CSV Schedule
 
-## Pass the Schedule to Invoke-AtomicRunner, optionally getting prereqs for each atomic test first and then cleanup up after
+Pass the Schedule to Invoke-AtomicRunner, optionally getting prereqs for each atomic test first and then cleanup up after
 
 ```powershell
 # This will run the get-prereq commands for each enabled test on the schedule (IcedID.csv in the current directory)
