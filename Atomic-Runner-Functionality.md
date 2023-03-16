@@ -7,6 +7,11 @@ This script works for Windows, Linux and MacOS. You need to have PowerShell Core
 Pass a CSV schedule to **Invoke-AtomicRunner**, optionally getting prereqs for each atomic test first and then cleanup up after.
 
 ```powershell
+# This will list the name of each enabled test on the schedule (IcedID.csv in the current directory)
+Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -ShowDetailsBrief
+```
+
+```powershell
 # This will run the get-prereq commands for each enabled test on the schedule (IcedID.csv in the current directory)
 Invoke-AtomicRunner -scheduleCSV .\IcedID.csv -GetPrereqs
 ```
@@ -54,5 +59,5 @@ Example **AtomicRunnerSchedule.csv**:
 
 # Runner Logs
 
-Additional logs are added to the **AtomicRunner** folder in the home directory of the current user.
+Additional logs are added to the **AtomicRunner-logs** folder in the home directory of the current user.
 
